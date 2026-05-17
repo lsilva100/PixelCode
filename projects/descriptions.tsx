@@ -6,6 +6,30 @@ import {GraphSearchPreview} from "./previews";
 
 import {ProjectProps} from "../components/ProjectCard";
 
+export interface AuthorAbout {
+  name: string;
+  image: string;
+  title: string;
+  description: string;
+  bio: string;
+}
+
+export const aboutLSilva: AuthorAbout = {
+  name: "Lucas Silva",
+  image: "/perfil/perfil_silvaa.png",
+  title: "Full Stack Developer",
+  description: "Especialista em desenvolvimento web com foco em performance e otimização de algoritmos.",
+  bio: "Com mais de 5 anos de experiência, Lucas Silva trabalha com tecnologias modernas como React, Next.js e Node.js. Apaixonado por estruturas de dados e algoritmos, dedica-se a criar soluções escaláveis e educacionais para a comunidade de desenvolvimento.",
+};
+
+export const aboutLMateus: AuthorAbout = {
+  name: "Lucas das Neves Matheus",
+  image: "/perfil/perfil_nevess.png",
+  title: "Software Engineer & Algorithm Designer",
+  description: "Especialista em análise de algoritmos, programação competitiva e desenvolvimento de sistemas.",
+  bio: "Com foco em problemas computacionais complexos, Lucas Matheus combina teoria algorítmica com implementações práticas. Suas contribuições abrangem desde otimização de código até pesquisa em paradigmas de programação avançados.",
+};
+
 export const projectDataL1: ProjectProps[] = [
   {
     Preview: <BinarySearchPreview />,
