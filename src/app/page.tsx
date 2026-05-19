@@ -4,8 +4,7 @@ import Image from "next/image";
 import Link from "next/link";
 import ProjectsGallery from "../../components/ProjectGallery";
 import Toggle from "../../components/Toggle";
-import { projectDataL1 } from "../../projects/descriptions";
-import { projectDataL2 } from "../../projects/descriptions";
+import { getPortfolioByAuthor } from "../../domain/portfolio/portfolioRepository";
 import React, { useState } from "react";
 
 
@@ -17,12 +16,10 @@ export default function Home() {
 
   const [Enabled, setEnabled] = useState(true);
 
-  const author = Enabled ? {
-    name: "Lucas das Neves Matheus",
-    projects: projectDataL1
-  } : {
-    name: "Lucas Silva",
-    projects: projectDataL2
+  const authorName = Enabled ? "Lucas das Neves Matheus" : "Lucas Silva";
+  const author = {
+    name: authorName,
+    projects: getPortfolioByAuthor(authorName)
   };
 
   return (
@@ -61,7 +58,7 @@ export default function Home() {
           <p className="text-lg opacity-90">Uma seleção de trabalhos que unem lógica, design e desenvolvimento</p>
         </div>
         <div >
-          <ProjectsGallery key={author.name} projectsFromAuthor={author.projects}/>
+          <ProjectsGallery key={author.name} portfolio={author.projects}/>
         </div>
       </div>
       <footer className="bg-gradient-to-tl from-black to-gray-900 text-white w-full p-6">
