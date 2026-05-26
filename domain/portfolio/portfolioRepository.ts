@@ -1,4 +1,4 @@
-import { projectDataL1, projectDataL2 } from "./projectsData";
+import { projectDataL1, projectDataL2, aboutLMateus, aboutLSilva, AuthorAbout } from "./projectsData";
 import { applyObfuscationPolicy } from "./obfuscationPolicy";
 import { ProjectProps } from "../../components/ProjectCard";
 
@@ -8,6 +8,12 @@ import { ProjectProps } from "../../components/ProjectCard";
  */
 export interface ProjectDTO extends ProjectProps {
     isBlurred: boolean;
+}
+
+export const getAuthorByName = (authorName: string): AuthorAbout => {
+    return authorName === "Lucas das Neves Matheus"
+        ? aboutLMateus
+        : aboutLSilva;
 }
 
 /**
