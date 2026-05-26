@@ -4,7 +4,7 @@ import Image from "next/image";
 import Link from "next/link";
 import ProjectsGallery from "../../components/ProjectGallery";
 import Toggle from "../../components/Toggle";
-import { getPortfolioByAuthor } from "../../domain/portfolio/portfolioRepository";
+import { getAuthorByName, getPortfolioByAuthor } from "../../domain/portfolio/portfolioRepository";
 import React, { useState } from "react";
 import VariantButton from "../../components/variantButton";
 
@@ -15,11 +15,12 @@ export default function Home() {
   onToggle: (value: boolean) => void;
   };
 
-  const [Enabled, setEnabled] = useState(true);
+  const [isMatheus, setIsMatheus] = useState(true);
 
-  const authorName = Enabled ? "Lucas das Neves Matheus" : "Lucas Silva";
+  const authorName = isMatheus ? "Lucas das Neves Matheus" : "Lucas Silva";
   const author = {
     name: authorName,
+    about: getAuthorByName(authorName),
     projects: getPortfolioByAuthor(authorName)
   };
 
@@ -27,7 +28,7 @@ export default function Home() {
 
     // BACKGROUND GRADIENT --- Função de background dinamico baseado no Toggle.
     <main className={`w-full min-h-screen transition-all duration-500 ${
-    Enabled
+    isMatheus
       ? "bg-gradient-to-br from-black via-zinc-950 to-zinc-900"
       : "bg-gradient-to-br from-black via-zinc-950 to-zinc-900"
   }`}>
@@ -54,15 +55,15 @@ export default function Home() {
 
         <div className="flex items-center gap-4 rounded-full border border-zinc-700 px-5 py-3 text-sm text-white">
             <span>
-              <VariantButton theme="green" active={!Enabled} onClick={() => setEnabled(true)}>
+              <VariantButton theme="green" active={!isMatheus} onClick={() => setIsMatheus(false)}>
                   LSILVA
               </VariantButton>
             </span>
 
-            <Toggle enabled={Enabled} onToggle={setEnabled} />
+            <Toggle enabled={isMatheus} onToggle={setIsMatheus} />
 
             <span>
-              <VariantButton theme="blue" active={Enabled} onClick={() => setEnabled(false)}>
+              <VariantButton theme="blue" active={isMatheus} onClick={() => setIsMatheus(true)}>
                 LMATEUS
               </VariantButton>
             </span>
@@ -98,7 +99,7 @@ export default function Home() {
       </h2>
 
       <p className={`mb-6 text-xl font-medium ${
-        Enabled ? "text-blue-400" : "text-green-400"
+        isMatheus ? "text-blue-400" : "text-green-400"
         }`}
           >
         {author.about.title}
