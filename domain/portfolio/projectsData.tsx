@@ -4,7 +4,7 @@ import {HashTablePreview} from "./previews";
 import {GraphSearchPreview} from "./previews"; 
 
 
-import {ProjectProps} from "../components/ProjectCard";
+import {ProjectProps} from "../../components/ProjectCard";
 
 export interface AuthorAbout {
   name: string;
@@ -45,6 +45,7 @@ export const projectDataL1: ProjectProps[] = [
         "Construído com foco educacional e animações frame-by-frame para explicar algoritmos de divisão e conquista.",
       ],
       link: "#",
+      isPremium: true,
     },
   },
 
@@ -62,6 +63,7 @@ export const projectDataL1: ProjectProps[] = [
         "Inclui instrumentação visual para demonstrar acessos à memória e número total de iterações executadas.",
       ],
       link: "#",
+      isPremium: false
     },
   },
 
@@ -79,6 +81,7 @@ export const projectDataL1: ProjectProps[] = [
         "Inclui métricas de performance comparando acesso O(1) médio contra estruturas lineares tradicionais.",
       ],
       link: "#",
+      isPremium: false
     },
   },
 
@@ -96,6 +99,7 @@ export const projectDataL1: ProjectProps[] = [
         "Inclui representação dinâmica de adjacência, detecção de ciclos e reconstrução visual de caminhos mínimos.",
       ],
       link: "#",
+      isPremium: false
     },
   },
 ];
@@ -115,6 +119,7 @@ export const projectDataL2: ProjectProps[] = [
         "Inclui análise estatística de performance, consumo computacional e comportamento em datasets parcialmente ordenados.",
       ],
       link: "#",
+      isPremium: true
     },
   },
 
@@ -132,6 +137,7 @@ export const projectDataL2: ProjectProps[] = [
         "Demonstra aplicações em Sudoku, labirintos, N-Queens e problemas clássicos de busca exaustiva.",
       ],
       link: "#",
+      isPremium: false
     },
   },
 
@@ -149,6 +155,7 @@ export const projectDataL2: ProjectProps[] = [
         "Inclui tracing completo da stack recursiva e métricas de profundidade de execução.",
       ],
       link: "#",
+      isPremium: false
     },
   },
 
@@ -166,6 +173,7 @@ export const projectDataL2: ProjectProps[] = [
         "Inclui estudos de caso como Fibonacci otimizado, Knapsack Problem e Longest Common Subsequence.",
       ],
       link: "#",
+      isPremium: false
     },
   },
 ];

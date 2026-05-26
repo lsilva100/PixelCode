@@ -10,7 +10,9 @@ export type ProjectProps = {
         title: string;
         description: string[];
         link: string;
+        isPremium?: boolean;
     };
+    isBlurred?: boolean;
 };
 
 export default function ProjectCard({ props, direction }: { props: ProjectProps; direction: number }) {
@@ -48,24 +50,35 @@ export default function ProjectCard({ props, direction }: { props: ProjectProps;
           transformStyle: "preserve-3d",
         }}
         className="
-          flex bg-gradient-to-tr from-black to-gray-900
-          text-white rounded-lg shadow-md p-4
+          relative flex bg-gradient-to-tr from-black to-gray-900
+          text-white rounded-lg shadow-md overflow-hidden
         "
       >
-      <div className="flex flex-col gap-4 basis-[50%]">
-        <span className={`text-left ${props.Info.class.textColor} text-xs font-semibold uppercase tracking-wider`}> {props.Info.class.name} </span>
-        <h2 className="text-lg font-bold"> {props.Info.title} </h2>
-        <p className="text-left text-sm opacity-80"> {props.Info.description[0]} </p>
-        <a 
-          href={props.Info.link} 
-          className="text-white hover:text-blue-300 cursor-pointer text-sm font-medium mt-auto"
-          aria-label={`Ver o projeto ${props.Info.title}`}
-        >
-          VER PROJETO -&gt; 
-        </a>
-      </div>
-      <div className="text-center ml-4 flex items-center justify-center basis-[50%]">
-        {props.Preview}
+      {props.isBlurred && (
+        <div className="absolute inset-0 z-20 flex flex-col items-center justify-center pointer-events-none bg-black/40">
+          <span className="bg-yellow-500 text-black text-xs font-extrabold px-4 py-1.5 rounded-full uppercase tracking-widest shadow-2xl mb-3">
+            PREMIUM
+          </span>
+          <span className="text-xs text-white font-semibold drop-shadow-md">Faça login para desbloquear</span>
+        </div>
+      )}
+      
+      <div className={`flex p-4 w-full ${props.isBlurred ? "blur-sm select-none pointer-events-none opacity-50" : ""}`}>
+        <div className="flex flex-col gap-4 basis-[50%]">
+          <span className={`text-left ${props.Info.class.textColor} text-xs font-semibold uppercase tracking-wider`}> {props.Info.class.name} </span>
+          <h2 className="text-lg font-bold"> {props.Info.title} </h2>
+          <p className="text-left text-sm opacity-80"> {props.Info.description[0]} </p>
+          <a 
+            href={props.Info.link} 
+            className="text-white hover:text-blue-300 cursor-pointer text-sm font-medium mt-auto"
+            aria-label={`Ver o projeto ${props.Info.title}`}
+          >
+            VER PROJETO -&gt; 
+          </a>
+        </div>
+        <div className="text-center ml-4 flex items-center justify-center basis-[50%]">
+          {props.Preview}
+        </div>
       </div>
     </motion.div>
   );

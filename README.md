@@ -13,6 +13,16 @@ Our project leverages a modern and robust technology stack to ensure high perfor
 - **Linting & Formatting:** [ESLint](https://eslint.org/) & [Prettier](https://prettier.io/)
 - **Icons & Assets:** Custom SVG illustrations and optimized WebP avatars.
 
+## 🏛️ Architecture & Domain Design
+
+The project follows **Domain-Driven Design (DDD)** principles to ensure the codebase reflects our business goals:
+
+- **Bounded Context:** `Portfolio` - Encapsulates all logic related to project presentation and management.
+- **Domain Layer:** Located in `domain/portfolio/`, containing our core business rules and entities.
+- **Obfuscation Policy:** Implements an `ObfuscationPolicy` to protect premium project intellectual property by masking sensitive data (title, description, preview) for unauthorized users.
+- **Repository Pattern:** Uses a `PortfolioRepository` to orchestrate data fetching and apply domain policies before the data reaches the UI.
+- **DTOs:** Utilizes Data Transfer Objects to decouple domain internal structures from presentation requirements (e.g., `isBlurred` flag).
+
 ## 🔄 Agile Development Methodology
 
 We embrace an **Agile** approach to development, focusing on iterative progress, collaboration, and high-quality delivery. Our workflow includes:

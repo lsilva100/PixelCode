@@ -61,3 +61,11 @@ export function DivideAndConquerPreview() {
     </div>
   );
 }
+
+export function PremiumHidePreview() {
+  return (
+    <div className="w-full h-48 bg-gray-200 rounded-md flex items-center justify-center">
+      <span className="text-black">Conteúdo Premium</span>
+    </div>
+  );  
+}

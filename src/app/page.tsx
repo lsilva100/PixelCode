@@ -4,7 +4,7 @@ import Image from "next/image";
 import Link from "next/link";
 import ProjectsGallery from "../../components/ProjectGallery";
 import Toggle from "../../components/Toggle";
-import { projectDataL1, projectDataL2, aboutLSilva, aboutLMateus } from "../../projects/descriptions";
+import { getPortfolioByAuthor } from "../../domain/portfolio/portfolioRepository";
 import React, { useState } from "react";
 import VariantButton from "../../components/variantButton";
 
@@ -17,14 +17,10 @@ export default function Home() {
 
   const [Enabled, setEnabled] = useState(true);
 
-  const author = Enabled ? {
-    name: "Lucas das Neves Matheus",
-    projects: projectDataL1,
-    about: aboutLMateus
-  } : {
-    name: "Lucas Silva",
-    projects: projectDataL2,
-    about: aboutLSilva
+  const authorName = Enabled ? "Lucas das Neves Matheus" : "Lucas Silva";
+  const author = {
+    name: authorName,
+    projects: getPortfolioByAuthor(authorName)
   };
 
   return (
@@ -143,8 +139,8 @@ export default function Home() {
           <h1 className="text-4xl font-bold text-white">Projetos</h1>
           <p className="text-lg opacity-90">Uma seleção de trabalhos que unem lógica, design e desenvolvimento</p>
         </div>
-        <div>
-          <ProjectsGallery key={author.name} projectsFromAuthor={author.projects}/>
+        <div >
+          <ProjectsGallery key={author.name} portfolio={author.projects}/>
         </div>
       </div>
 
