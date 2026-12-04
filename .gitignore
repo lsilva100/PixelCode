@@ -34,3 +34,6 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# arquivos que o app do Claude salva na pasta do projeto
+/Claude outputs/
